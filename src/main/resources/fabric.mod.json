@@ -3,7 +3,7 @@
   "id": "fastah",
   "version": "1.0.0",
   "name": "Fast AH Quick Buy",
-  "description": "Быстрый выкуп первого слота в меню аукциона",
+  "description": "Quick buy first slot in auction house",
   "authors": ["You"],
   "environment": "client",
   "entrypoints": {
