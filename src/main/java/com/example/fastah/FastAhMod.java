@@ -10,7 +10,6 @@ import net.fabricmc.fabric.api.client.screen.v1.ScreenMouseEvents;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.gui.screens.inventory.ContainerScreen;
 import net.minecraft.network.chat.Component;
 import org.lwjgl.glfw.GLFW;
 
@@ -24,7 +23,7 @@ public class FastAhMod implements ClientModInitializer {
                 "key.fastah.quick_buy",
                 InputConstants.Type.KEYSYM,
                 GLFW.GLFW_KEY_R,
-                "category.fastah.main"
+                KeyMapping.Category.MISC
         ));
 
         ScreenEvents.AFTER_INIT.register((client, screen, scaledWidth, scaledHeight) -> {
@@ -43,8 +42,8 @@ public class FastAhMod implements ClientModInitializer {
                 buyFirstButton.render(guiGraphics, mouseX, mouseY, tickDelta);
             });
 
-            ScreenMouseEvents.allowMouseClick(screen).register((scr, mouseX, mouseY, button) -> {
-                if (button == 0 && buyFirstButton.mouseClicked(mouseX, mouseY, button)) {
+            ScreenMouseEvents.allowMouseClick(screen).register((scr, click) -> {
+                if (click.button() == 0 && buyFirstButton.mouseClicked(click, false)) {
                     buyFirstButton.playDownSound(Minecraft.getInstance().getSoundManager());
                     AhQuickBuyManager.buyFirstSlot(Minecraft.getInstance());
                     return false;
@@ -53,7 +52,7 @@ public class FastAhMod implements ClientModInitializer {
             });
 
             ScreenKeyboardEvents.allowKeyPress(screen).register((scr, keyEvent) -> {
-                if (quickBuyKey.matches(keyEvent.key(), keyEvent.scancode())) {
+                if (quickBuyKey.matches(keyEvent)) {
                     AhQuickBuyManager.buyFirstSlot(Minecraft.getInstance());
                     return false;
                 }
@@ -66,8 +65,3 @@ public class FastAhMod implements ClientModInitializer {
         });
     }
 }
-
-
-
-
-
