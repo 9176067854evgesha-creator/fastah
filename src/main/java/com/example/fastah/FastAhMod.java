@@ -17,7 +17,7 @@ public class FastAhMod implements ClientModInitializer {
 
     public static KeyMapping quickBuyKey;
 
-    @id86240433 (@Override)
+    @Override
     public void onInitializeClient() {
         quickBuyKey = KeyBindingHelper.registerKeyBinding(new KeyMapping(
                 "key.fastah.quick_buy",
